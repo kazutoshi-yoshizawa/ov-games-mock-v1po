@@ -49,7 +49,7 @@ img { -webkit-user-drag: none; }
 
 /* 横に広い画面（タブレットの横向き・大きめの画面）：3 つを横に並べ、絵を上に */
 @media (min-width: 760px) and (min-aspect-ratio: 1/1) {
-  .p-games { grid-template-columns: repeat(3, 1fr); }
+  .p-games { grid-template-columns: repeat(4, 1fr); }   /* 4 作（2026-12-28） */
   .p-card { flex-direction: column; align-items: stretch; text-align: center; padding: 18px; gap: 16px; }
   .p-pic { width: 100%; max-width: min(260px, 25vh); margin: 0 auto; }
   .p-logo { width: auto; height: min(13vh, 120px); }
@@ -57,3 +57,7 @@ img { -webkit-user-drag: none; }
 }
 @media (max-height: 560px) { .p-logo { width: 120px; } .p-head p { display: none; } }
 @media (prefers-reduced-motion: reduce) { .p-card { transition: none; } }
+
+/* 4 作になったので、縦向きのタブレットでも 1 画面に収まるよう、カードの間と中を少し詰める（2026-12-28） */
+@media (max-aspect-ratio: 1/1) { .p-games { gap: clamp(9px, 1.5vw, 16px); } .p-card { padding: 11px 14px; } }
+@media (min-width: 760px) and (min-aspect-ratio: 1/1) and (max-height: 800px) { .p-pic { max-width: min(260px, 20vh); } .p-card { padding: 14px; gap: 12px; } }

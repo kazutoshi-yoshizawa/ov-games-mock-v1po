@@ -22,7 +22,7 @@ if (location.protocol !== "file:") { var mf = document.createElement("link"); mf
   <header class="p-head">
     <img class="p-logo" src="puzzle/assets/logo.png" alt="愛媛オレンジバイキングス" draggable="false">
     <h1>ゲームを選ぼう</h1>
-    <p>選手の顔と名前を、遊びながら覚えよう</p>
+    <p>選手も、愛媛の名所とグルメも、遊びながら覚えよう</p>
   </header>
 
   <nav class="p-games" aria-label="ゲーム選択">
@@ -65,11 +65,23 @@ if (location.protocol !== "file:") { var mf = document.createElement("link"); mf
         <em class="p-best" hidden></em>
       </div>
     </a>
+    <a class="p-card" href="ehime/?portal=1" data-key="ovme_save_v1">
+      <div class="p-pic pic-memory" aria-hidden="true">
+        <span class="mcard back"><img src="ehime/assets/logo.png" alt="" draggable="false"></span>
+        <span class="mcard front"><span class="face sq" style="background-image:url(ehime/assets/cards/c1.jpg)"></span></span>
+      </div>
+      <div class="p-text">
+        <small>ご当地の神経衰弱</small>
+        <b>ようこそ！</b>
+        <span>愛媛の名所とグルメをそろえよう</span>
+        <em class="p-best" hidden></em>
+      </div>
+    </a>
   </nav>
 
 </main>
 <script>
-/* ゲーム選択ポータル：3 作への入口。各ゲームは「?portal=1」を付けて開く（ゲーム側で「ゲーム選択へ」のボタンが出て、入口の画面を飛ばす）。
+/* ゲーム選択ポータル：4 作への入口。各ゲームは「?portal=1」を付けて開く（ゲーム側で「ゲーム選択へ」のボタンが出て、入口の画面を飛ばす）。
  * 各カードに、そのゲームの今日の最高記録を出す（各ゲームの保存データを読むだけで、書きこまない） */
 (function () {
   "use strict";
