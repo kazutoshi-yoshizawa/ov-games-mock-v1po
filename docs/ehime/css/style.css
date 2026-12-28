@@ -1041,3 +1041,7 @@ body.reduce #scr-title::before { animation: none; }
 
 /* 写真の作者名（遊び方の下）（2026-12-28） */
 .photo-credit { margin: 14px 4px 0; font-size: 11px; line-height: 1.5; color: #8E8E96; text-align: center; }
+
+/* 後半のカード紹介：特別なカード（みかん）は松山城と同じ金色（2026-12-28） */
+.sub-row.sp-sub { border: 2px solid var(--hc); background: linear-gradient(100deg, rgba(242,185,44,.2), var(--panel) 60%); box-shadow: 0 0 16px rgba(242,185,44,.25); }
+.sub-row.sp-sub .sub-side.in .sub-tag { background: var(--hc); color: #2A1C00; }

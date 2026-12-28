@@ -409,7 +409,9 @@
       var row = document.createElement("div");
       row.className = "sub-row"; row.style.animationDelay = (i * 0.2) + "s";
       var inn = document.createElement("div"); inn.className = "sub-side in";
-      inn.appendChild(Faces.avatar(s.in, "76px", "#ED6D00"));
+      var sp = L.isCoach(s.in);   // 特別なカード（みかん）は、松山城と同じ金色
+      if (sp) row.classList.add("sp-sub");
+      inn.appendChild(sp ? goldRing(Faces.avatar(s.in, "76px")) : Faces.avatar(s.in, "76px", "#ED6D00"));
       inn.insertAdjacentHTML("beforeend", "<div class='sub-tag'>" + (L.isCoach(s.in) ? "スペシャル" : "グルメ") + "</div>" + (kanaOf(s.in) ? "<div class='kana'>" + esc(kanaOf(s.in)) + "</div>" : "") + "<div class='sub-name'>" + memberLine(s.in) + "</div>");
       row.appendChild(inn);
       grid.appendChild(row);
