@@ -20,11 +20,11 @@ window.MEMBERS = [
   {"id": "fd5", "type": "player", "cat": "food", "name": "坊っちゃん団子", "kana": "ぼっちゃんだんご", "place": "松山市", "role": null, "photo": "assets/cards/fd5.jpg", "face": {"x": 0.5, "y": 0.5, "scale": 1}, "photoDraft": true, "inGame": true},
   {"id": "fd6", "type": "player", "cat": "food", "name": "タルト", "kana": "たると", "place": "松山市", "role": null, "photo": "assets/cards/fd6.jpg", "face": {"x": 0.5, "y": 0.5, "scale": 1}, "photoDraft": true, "inGame": true},
   {"id": "fd7", "type": "player", "cat": "food", "name": "鍋焼きうどん", "kana": "なべやきうどん", "place": "松山市", "role": null, "photo": "assets/cards/fd7.jpg", "face": {"x": 0.5, "y": 0.5, "scale": 1}, "photoDraft": true, "inGame": true},
-  {"id": "fd8", "type": "player", "cat": "food", "name": "八幡浜ちゃんぽん", "kana": "やわたはまちゃんぽん", "place": "八幡浜市", "role": null, "photo": "assets/cards/fd8.jpg", "face": {"x": 0.5, "y": 0.5, "scale": 1}, "photoDraft": true, "inGame": true},
+  {"id": "fd8", "type": "player", "cat": "food", "name": "五色そうめん", "kana": "ごしきそうめん", "place": "松山市", "role": null, "photo": "assets/cards/fd8.jpg", "face": {"x": 0.5, "y": 0.5, "scale": 1}, "photoDraft": true, "inGame": true},
   {"id": "fd9", "type": "player", "cat": "food", "name": "いもたき", "kana": "いもたき", "place": "大洲市ほか", "role": null, "photo": "assets/cards/fd9.jpg", "face": {"x": 0.5, "y": 0.5, "scale": 1}, "photoDraft": true, "inGame": true},
   {"id": "fd10", "type": "player", "cat": "food", "name": "三津浜焼き", "kana": "みつはまやき", "place": "松山市", "role": null, "photo": "assets/cards/fd10.jpg", "face": {"x": 0.5, "y": 0.5, "scale": 1}, "photoDraft": true, "inGame": true},
-  {"id": "c1", "type": "crew", "cat": "food", "name": "温州みかん", "kana": "うんしゅうみかん", "place": "県内各地", "role": null, "photo": "assets/cards/c1.jpg", "face": {"x": 0.5, "y": 0.5, "scale": 1}, "photoDraft": true, "inGame": true},
-  {"id": "c2", "type": "crew", "cat": "food", "name": "いよかん", "kana": "いよかん", "place": "県内各地", "role": null, "photo": "assets/cards/c2.jpg", "face": {"x": 0.5, "y": 0.5, "scale": 1}, "photoDraft": true, "inGame": true},
-  {"id": "c3", "type": "crew", "cat": "food", "name": "みかんジュース", "kana": "みかんじゅーす", "place": "県内各地", "role": null, "photo": "assets/cards/c3.jpg", "face": {"x": 0.5, "y": 0.5, "scale": 1}, "photoDraft": true, "inGame": true}
+  {"id": "c1", "type": "crew", "cat": "food", "name": "みかん", "kana": "", "place": "県内各地", "role": null, "photo": "assets/cards/c1.jpg", "face": {"x": 0.5, "y": 0.5, "scale": 1}, "photoDraft": true, "inGame": true},
+  {"id": "c2", "type": "crew", "cat": "food", "name": "みかん畑", "kana": "みかんばたけ", "place": "八幡浜市・宇和島市ほか", "role": null, "photo": "assets/cards/c2.jpg", "face": {"x": 0.5, "y": 0.5, "scale": 1}, "photoDraft": true, "inGame": true},
+  {"id": "c3", "type": "crew", "cat": "food", "name": "ブラッドオレンジ", "kana": "", "place": "宇和島市", "role": null, "photo": "assets/cards/c3.jpg", "face": {"x": 0.5, "y": 0.5, "scale": 1}, "photoDraft": true, "inGame": true}
 ];
 window.CREW_TEAM_NAME = "かんきつ";
