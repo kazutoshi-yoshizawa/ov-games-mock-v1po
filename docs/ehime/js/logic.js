@@ -15,6 +15,7 @@
   };
   L.LEVEL_EXP = [0, 20, 60, 150, 300]; // レベル 1〜5 に必要な経験値
   L.HC_ID = "s1";
+  L.HC2_ID = "fd11";   // 後半（グルメ）の特別なカードは「みかん」（2026-12-28）。効き目は松山城と同じ
   L.BALTO_ID = "s1";   // えひめ版にマスコットのカードは無い。新記録のお祝いには松山城を出す
   L.COURTS = [
     { id: "rookie", name: "ルーキー", cols: 3, rows: 4, players: 4, need: null },
@@ -54,7 +55,7 @@
   /** ゲームに出す人だけ（inGame が false の人はどこにも出さない） */
   L.gameMembers = function (members) { return members.filter(function (m) { return m.inGame !== false; }); };
   L.isCrew = function (m) { return m.type === "crew"; };
-  L.isCoach = function (m) { return !!m && m.id === L.HC_ID; };
+  L.isCoach = function (m) { return !!m && (m.id === L.HC_ID || m.id === L.HC2_ID); };
   function ids(list) { return list.map(function (m) { return m.id; }); }
   /** 選手・SEIRENES の id の一覧（配り直しで選ぶ元になる） */
   L.pool = function (members) {
@@ -80,7 +81,7 @@
     var list = half === 2 && pool.foods && pool.foods.length ? pool.foods : pool.players;   // 後半は食べ物から
     function fresh(id) { return !used[id]; }
     var sum = {}; list.concat(pool.crew).forEach(function (id) { sum[id] = (counts[id] || 0) + (used[id] || 0); });
-    if (!pool.crew.length) { var p = order(list, sum, rng, fresh); return { players: p.slice(0, court.players), crew: p[court.players], hc: cur.hc, noCheer: true }; }
+    if (!pool.crew.length) { var p = order(list, sum, rng, fresh); return { players: p.slice(0, court.players), crew: p[court.players], hc: half === 2 ? L.HC2_ID : L.HC_ID, noCheer: true }; }
     return { players: order(list, sum, rng, fresh).slice(0, court.players),
       crew: order(pool.crew.filter(function (id) { return id !== cur.crew; }), sum, rng, fresh)[0], hc: cur.hc };
   };
@@ -124,7 +125,7 @@
     if (o.buzzer) { bonus += L.P.BUZZER; c.buzzer++; }
     if (cheer) s.cheer--;
     if (o.crew) { s.cheer = L.P.CHEER_PAIRS; c.cheer++; }   // 重ねても 3 に戻すだけ
-    if (o.id === L.HC_ID) c.hc++;
+    if (o.id === L.HC_ID || o.id === L.HC2_ID) c.hc++;
     s.score += pts + bonus; s.pairs++; c.maxCombo = Math.max(c.maxCombo, s.combo);
     s.log.push({ id: o.id, half: s.half, flips: o.flips });
     exp(s, o.id);

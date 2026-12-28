@@ -39,7 +39,7 @@
 
   /* ---------- カード ---------- */
   function kindOf(m) { return L.isCoach(m) ? "hc" : m.type === "crew" ? "crew" : "player"; }
-  function tagOf(m) { return L.isCoach(m) ? "見晴らし" : m.type === "crew" ? "みかん" : (m.cat === "food" ? "グルメ" : "名所"); }
+  function tagOf(m) { return L.isCoach(m) ? (m.id === L.HC2_ID ? "スペシャル" : "見晴らし") : m.type === "crew" ? "みかん" : (m.cat === "food" ? "グルメ" : "名所"); }
   /** カードの表（顔写真と札） */
   G.front = function (m) {
     var el = document.createElement("div");
@@ -373,7 +373,7 @@
   function hcBar(e) {
     var bar = $("hc-bar"), who = G.members[e.id], av = Faces.avatar(who, "52px"); av.classList.add("ring-gold");
     bar.innerHTML = ""; bar.appendChild(av);
-    bar.insertAdjacentHTML("beforeend", "<div class='hcb-text'><small>" + esc(G.roleOf(who)) + "</small><b>" + esc(who.name) + "</b><em>天守から見晴らし！ 全カードオープン" + (e.three ? "・3 POINT!" : "") + (e.combo > 1 ? "・" + e.combo + "コンボ" : "") + "</em></div><strong>+" + num(e.pts) + "</strong>");
+    bar.insertAdjacentHTML("beforeend", "<div class='hcb-text'><small>" + esc(G.roleOf(who)) + "</small><b>" + esc(who.name) + "</b><em>" + (who.id === L.HC2_ID ? "みかんパワー！" : "天守から見晴らし！") + " 全カードオープン" + (e.three ? "・3 POINT!" : "") + (e.combo > 1 ? "・" + e.combo + "コンボ" : "") + "</em></div><strong>+" + num(e.pts) + "</strong>");
     bar.classList.add("on");
     after(M.PEEK_MS, function () { bar.classList.remove("on"); });
   }
