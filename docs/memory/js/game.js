@@ -130,8 +130,8 @@
   };
   G.startHalf = function (half) {
     G.m.startHalf(half); G.active = true; G.paused = G.buzzer = false; G.intro = INTRO_MS; G.shown = false; G.timers = []; clearFx();
-    build(); bigText(half === 1 ? "ティップオフ！" : "後半スタート！", "start", { sub: half === 1 ? "カードをおぼえよう" : "新しい顔ぶれ！おぼえよう", ms: TITLE_MS + 150, top: 46 });
-    Sound.play("whistle"); hud(); loop.start();
+    build();   // 始まりの合図（文字とホイッスル）は、app.js の kickoff（3・2・1・GO! VIKES!）が出す
+    hud(); loop.start();
   };
   G.score = function () { return G.m ? G.m.score.score : 0; };
   /** メンバーチェンジ：前半の終わりの顔ぶれ（out）と、後半の最初の顔ぶれ（in） */

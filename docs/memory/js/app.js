@@ -529,7 +529,16 @@
     } else if (turned) { turned = false; G.resume(); startBgm(); }
   }
   if (sideways.addEventListener) sideways.addEventListener("change", onTurn); else sideways.addListener(onTurn);
+  /* 試合の始まりの演出（js/kickoff.js）。前半は 3・2・1 のあいだ時計を止め、「GO! VIKES!」で動かす。後半は GO! だけ */
+  function kickoff(half) {
+    var full = half === 1;
+    if (full) G.paused = true;   // G.pause() は使わない（盤面をぼかす一時停止の見た目になるため）
+    Kickoff.run($("scr-game"), { full: full, reduce: reduceOn(), sub: full ? "カードをおぼえよう" : "新しい顔ぶれ！おぼえよう",
+      tick: function (n) { Sound.play("countdown", n); },
+      go: function () { if (full && $("modal-pause").hidden) G.resume(); Sound.play("whistle"); } });
+  }
   function pauseGame() {
+    if (Kickoff.counting()) return;   // 数えているあいだは、もともと止まっている
     if (current !== "game") return;
     if (G.pause() || turned) { turned = false; $("modal-pause").hidden = false; Sound.stopBgm(); }
   }
@@ -557,11 +566,11 @@
     },
     "tipoff-start": function () {
       Sound.newHalf();   // 試合中の曲を頭から
-      show("game"); G.startHalf(1); onTurn();
+      show("game"); G.startHalf(1); kickoff(1); onTurn();
     },
     "half-next": function () {
       if (current !== "halftime") return;
-      Sound.newHalf(); show("game"); G.startHalf(2);
+      Sound.newHalf(); show("game"); G.startHalf(2); kickoff(2);
       meet(lineupOf(G.m.lineup), true);   // 後半から出る人のカードを手に入れ、出た回数を数える
       onTurn();
     },
@@ -573,7 +582,7 @@
     "pause": function () { pauseGame(); },
     "resume": function () { resumeGame(); },
     "restart": function () { $("modal-pause").hidden = true; G.stop(); startMatch(match.name); startBgm(); },
-    "quit": function () { $("modal-pause").hidden = true; G.stop(); show("home"); startBgm(); },
+    "quit": function () { Kickoff.cancel(); $("modal-pause").hidden = true; G.stop(); show("home"); startBgm(); },
     "reset-ask": function () { $("modal-confirm").hidden = false; },
     "reset-do": function () { S.reset(); applySettings(); $("modal-confirm").hidden = true; toast("今日の記録を消去しました"); renderSettings(); },
     "modal-close": function () { $("modal-confirm").hidden = true; $("modal-card").hidden = true; $("modal-name").hidden = true; },
