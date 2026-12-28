@@ -1034,3 +1034,7 @@ body.reduce #scr-title::before { animation: none; }
 .subs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .subs-grid .sub-row { padding: 12px 6px; }
 .subs-grid .sub-name { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* 合言葉の小窓（2026-12-28） */
+#pass-msg.pass-bad { color: #FF8A7A; font-weight: 800; }
+#pass-input { text-align: center; letter-spacing: .2em; }

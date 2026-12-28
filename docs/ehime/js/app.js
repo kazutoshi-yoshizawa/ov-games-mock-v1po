@@ -161,6 +161,38 @@
     inp.value = ""; inp.placeholder = "挑戦者 " + (S.day().seq + 1);
     $("modal-name").hidden = false;
   }
+  /* ---------- 合言葉（2026-12-28）：プレイのあとに聞く。合っていれば写真が開いて試合へ。同じタブでは 1 回だけ ---------- */
+  var passBusy = false;
+  function gatePlay() {
+    if (!window.Gate || Gate.isOpen()) { beginPlay(); return; }
+    var saved = Gate.remembered();
+    if (saved) { tryPass(saved, true); return; }
+    askPass("スタッフにお聞きください。");
+  }
+  function askPass(msg, bad) {
+    var inp = $("pass-input"), p = $("pass-msg");
+    inp.value = ""; p.textContent = msg; p.classList.toggle("pass-bad", !!bad);
+    $("modal-pass").hidden = false;
+    setTimeout(function () { try { inp.focus(); } catch (e) { /* 出せなくても入力はできる */ } }, 60);
+  }
+  /** quiet：前に通った合言葉を黙って試すとき（だめなら入力欄を出す） */
+  function tryPass(pass, quiet) {
+    if (passBusy) return;
+    passBusy = true;
+    if (!quiet) $("pass-msg").textContent = "確かめています…";
+    Gate.unlock(pass).then(function (urls) {
+      var got = MEMBERS.filter(function (m) { return urls[m.id]; });
+      got.forEach(function (m) { m.photo = urls[m.id]; m.photoDraft = false; });
+      return new Promise(function (done) { Faces.init(got, done); });
+    }).then(function () {
+      passBusy = false; $("modal-pass").hidden = true; $("pass-input").blur();
+      beginPlay();
+    }, function (e) {
+      passBusy = false;
+      if (e && e.message === "unsupported") askPass("この端末では開けませんでした。通信の状態を確かめて、もう一度お試しください。", true);
+      else { askPass(quiet ? "スタッフにお聞きください。" : "合言葉がちがいます。", !quiet); if (!quiet) Sound.play("wrong"); }
+    });
+  }
   function startMatch(name) {
     var court = L.court(courtId()), seed = seedOf();
     match = { name: name || "", court: court.id, lineup: L.pickLineup(POOL, S.data.appear, court, seed === undefined ? rng : L.rng(seed)), appeared: {}, quizCorrect: false };
@@ -551,7 +583,8 @@
 
   /* ---------- ボタン ---------- */
   var actions = {
-    "title-play": function () { beginPlay(); },
+    "title-play": function () { gatePlay(); },
+    "pass-ok": function () { tryPass($("pass-input").value, false); },
     "play": function () { beginPlay(); },
     "name-ok": function () { $("modal-name").hidden = true; $("name-input").blur(); startMatch($("name-input").value); },
     "go-home": function () { show("home"); },
@@ -587,7 +620,7 @@
     "quit": function () { Kickoff.cancel(); $("modal-pause").hidden = true; G.stop(); show("home"); startBgm(); },
     "reset-ask": function () { $("modal-confirm").hidden = false; },
     "reset-do": function () { S.reset(); applySettings(); $("modal-confirm").hidden = true; toast("今日の記録を消去しました"); renderSettings(); },
-    "modal-close": function () { $("modal-confirm").hidden = true; $("modal-card").hidden = true; $("modal-name").hidden = true; },
+    "modal-close": function () { $("modal-confirm").hidden = true; $("modal-card").hidden = true; $("modal-name").hidden = true; $("modal-pass").hidden = true; },
     "mvp-more": function () {
       var m = match && match.mvp; if (!m) return;
       var wrap = $("card-big"); wrap.innerHTML = "";
@@ -604,6 +637,7 @@
     if (fn) { e.preventDefault(); Sound.unlock(); fn(el); }
   });
   $("modal-card").addEventListener("click", function (e) { if (e.target.id === "modal-card") $("modal-card").hidden = true; });
+  $("pass-input").addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); actions["pass-ok"](); } });
   $("name-input").addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); actions["name-ok"](); } });
 
   /* ---------- ブラウザらしい動きを止める ---------- */
