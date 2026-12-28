@@ -1,7 +1,7 @@
 {
   "name": "ようこそ！オレンジバイキングス",
   "short_name": "ようこそ！OV",
-  "description": "愛媛の名所と食べ物をそろえる神経衰弱ゲーム（モック）",
+  "description": "愛媛の名所と食べ物をそろえる絵合わせゲーム（モック）",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -1,7 +1,7 @@
 {
   "name": "めくって！オレンジバイキングス",
   "short_name": "めくって！OV",
-  "description": "愛媛オレンジバイキングスの選手の顔と名前をそろえる神経衰弱ゲーム（モック）",
+  "description": "愛媛オレンジバイキングスの選手の顔と名前をそろえる絵合わせゲーム（モック）",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
