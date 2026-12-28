@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, maximum-scale=1">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="OV ゲーム">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>オレンジバイキングス ゲーム</title>
+<script>/* ファイルとして直接開いたときは、manifest を読めずにエラーが出るので付けない */
+if (location.protocol !== "file:") { var mf = document.createElement("link"); mf.rel = "manifest"; mf.href = "manifest.webmanifest"; document.head.appendChild(mf); }</script>
+<link rel="icon" href="puzzle/assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="puzzle/assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<main class="portal">
+  <header class="p-head">
+    <img class="p-logo" src="puzzle/assets/logo.png" alt="愛媛オレンジバイキングス" draggable="false">
+    <h1>ゲームを選ぼう</h1>
+    <p>選手の顔と名前を、遊びながら覚えよう</p>
+  </header>
+
+  <nav class="p-games" aria-label="ゲーム選択">
+    <a class="p-card" href="puzzle/?portal=1" data-key="ovp_save_v1">
+      <div class="p-pic pic-puzzle" aria-hidden="true">
+        <i class="chain"></i>
+        <span class="face" style="background-image:url(puzzle/assets/members/p13.jpg)"></span>
+        <span class="face" style="background-image:url(puzzle/assets/members/p13.jpg)"></span>
+        <span class="face" style="background-image:url(puzzle/assets/members/p13.jpg)"></span>
+      </div>
+      <div class="p-text">
+        <small>パズル</small>
+        <b>つなげて！</b>
+        <span>同じ顔を指でなぞってつなごう</span>
+        <em class="p-best" hidden></em>
+      </div>
+    </a>
+    <a class="p-card" href="pinball/?portal=1" data-key="ovpb_save_v1">
+      <div class="p-pic pic-pinball" aria-hidden="true">
+        <span class="face ring" style="background-image:url(pinball/assets/members/p16.jpg)"></span>
+        <i class="ball">🏀</i>
+        <i class="flip l"></i><i class="flip r"></i>
+      </div>
+      <div class="p-text">
+        <small>ピンボール</small>
+        <b>はじけ！</b>
+        <span>ボールを打ち返して選手に当てよう</span>
+        <em class="p-best" hidden></em>
+      </div>
+    </a>
+    <a class="p-card" href="memory/?portal=1" data-key="ovmm_save_v1">
+      <div class="p-pic pic-memory" aria-hidden="true">
+        <span class="mcard back"><img src="memory/assets/logo.png" alt="" draggable="false"></span>
+        <span class="mcard front"><span class="face sq" style="background-image:url(memory/assets/members/p2.jpg)"></span></span>
+      </div>
+      <div class="p-text">
+        <small>神経衰弱</small>
+        <b>めくって！</b>
+        <span>カードをめくって同じ顔をそろえよう</span>
+        <em class="p-best" hidden></em>
+      </div>
+    </a>
+  </nav>
+
+  <footer class="p-foot">検討用の試作版（非公式）</footer>
+</main>
+<script>
+/* ゲーム選択ポータル：3 作への入口。各ゲームは「?portal=1」を付けて開く（ゲーム側で「ゲーム選択へ」のボタンが出て、入口の画面を飛ばす）。
+ * 各カードに、そのゲームの今日の最高記録を出す（各ゲームの保存データを読むだけで、書きこまない） */
+(function () {
+  "use strict";
+  function today() { var d = new Date(); function p(n) { return (n < 10 ? "0" : "") + n; } return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
+  function best(key) {
+    try {
+      var day = (JSON.parse(localStorage.getItem(key) || "{}") || {}).day;
+      if (!day || day.date !== today() || !Array.isArray(day.top) || !day.top.length) return null;
+      var top = day.top.filter(function (t) { return t && typeof t.score === "number"; }).sort(function (a, b) { return b.score - a.score; });
+      return top.length ? { score: top[0].score, n: top.length } : null;
+    } catch (e) { return null; }
+  }
+  function render() {
+    document.querySelectorAll(".p-card").forEach(function (a) {
+      var b = best(a.getAttribute("data-key")), el = a.querySelector(".p-best");
+      el.hidden = !b;
+      if (b) el.textContent = "今日の最高 " + Math.round(b.score).toLocaleString() + "点・" + b.n + "人が挑戦";
+    });
+  }
+  render();
+  window.addEventListener("pageshow", render);   // ゲームから戻ってきたときにも出し直す
+  document.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+})();
+</script>
+</body>
+</html>

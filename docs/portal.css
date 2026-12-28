@@ -1,0 +1,59 @@
+/* ゲーム選択ポータル。配色・書体は 3 作と同じ（黒・グレー・オレンジ） */
+:root {
+  --orange: #ED6D00; --orange-d: #A84D00; --orange-l: #FF9A3C;
+  --bg: #0B0B0C; --panel: #1E1E21; --panel-2: #2A2A2E; --line: #3A3A40; --sub: #B4B4BC; --text: #F4F4F5;
+  --font: "Hiragino Maru Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic", Meiryo, sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; min-height: 100%; background: #000; color: var(--text); font-family: var(--font); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
+img { -webkit-user-drag: none; }
+.portal { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 2.4vh, 28px);
+  padding: calc(env(safe-area-inset-top, 0px) + clamp(14px, 3vh, 36px)) calc(env(safe-area-inset-right, 0px) + 16px) calc(env(safe-area-inset-bottom, 0px) + 14px) calc(env(safe-area-inset-left, 0px) + 16px);
+  background: radial-gradient(ellipse at 50% 0%, #2a1a0c 0%, var(--bg) 62%); }
+.p-head { text-align: center; }
+.p-logo { width: min(46vw, 230px); height: auto; display: block; margin: 0 auto 6px; }
+.p-head h1 { margin: 0; font-size: clamp(26px, 5vw, 44px); font-weight: 900; letter-spacing: .06em; }
+.p-head h1::after { content: ""; display: block; width: 56px; height: 4px; border-radius: 2px; background: var(--orange); margin: 8px auto 0; }
+.p-head p { margin: 8px 0 0; font-size: clamp(14px, 2.2vw, 18px); color: var(--sub); font-weight: 700; }
+
+.p-games { width: min(100%, 1080px); flex: 1; display: grid; grid-template-columns: 1fr; gap: clamp(12px, 2vw, 22px); align-content: center; }
+.p-card { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 22px; text-decoration: none; color: var(--text);
+  background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 2px solid var(--line); box-shadow: 0 6px 0 #000; transition: transform .06s, box-shadow .06s, border-color .15s; }
+.p-card:active { transform: translateY(5px); box-shadow: 0 1px 0 #000; border-color: var(--orange); }
+@media (hover: hover) { .p-card:hover { border-color: var(--orange); } }
+.p-card:focus-visible { outline: 3px solid var(--orange-l); outline-offset: 3px; }
+.p-text { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.p-text small { align-self: flex-start; font-size: 13px; font-weight: 900; color: #fff; background: #C25700; border-radius: 999px; padding: 2px 12px; }
+.p-text b { font-size: clamp(28px, 4.2vw, 40px); font-weight: 900; line-height: 1.15; color: var(--orange-l); }
+.p-text span { font-size: clamp(14px, 1.9vw, 17px); color: var(--text); font-weight: 700; line-height: 1.45; }
+.p-best { margin-top: 4px; font-style: normal; font-size: 13px; font-weight: 800; color: var(--sub); }
+.p-best[hidden] { display: none; }
+
+/* 絵：そのゲームの遊び方をひと目で */
+.p-pic { position: relative; flex: none; width: clamp(112px, 30vw, 150px); aspect-ratio: 1; border-radius: 16px; background: radial-gradient(ellipse at 50% 45%, #2b2b2f, #121214 78%); border: 1px solid #2c2c31; overflow: hidden; }
+.face { display: block; border-radius: 50%; background-color: #333; background-size: 220% auto; background-position: 50% 1%; background-repeat: no-repeat; box-shadow: 0 0 0 3px #fff; }
+.pic-puzzle .face { position: absolute; width: 36%; aspect-ratio: 1; box-shadow: 0 0 0 3px var(--orange); }
+.pic-puzzle .face:nth-of-type(1) { left: 7%; top: 54%; } .pic-puzzle .face:nth-of-type(2) { left: 32%; top: 30%; } .pic-puzzle .face:nth-of-type(3) { left: 57%; top: 8%; }
+.pic-puzzle .chain { position: absolute; left: 22%; top: 49%; width: 58%; height: 9%; border-radius: 99px; background: var(--orange-l); transform: rotate(-43deg); box-shadow: 0 0 12px rgba(255,154,60,.7); }
+.pic-pinball .face { position: absolute; left: 29%; top: 10%; width: 42%; aspect-ratio: 1; }
+.pic-pinball .face.ring { box-shadow: 0 0 0 3px var(--orange), 0 0 0 9px rgba(237,109,0,.3); }
+.pic-pinball .ball { position: absolute; left: 12%; top: 50%; font-size: clamp(20px, 5vw, 28px); font-style: normal; line-height: 1; }
+.pic-pinball .flip { position: absolute; bottom: 12%; width: 34%; height: 9%; border-radius: 99px; background: var(--orange); }
+.pic-pinball .flip.l { left: 12%; transform: rotate(24deg); } .pic-pinball .flip.r { right: 12%; transform: rotate(-24deg); }
+.mcard { position: absolute; top: 16%; width: 42%; height: 62%; border-radius: 9px; overflow: hidden; border: 2px solid #4a4a52; background: #0E0E10; display: flex; align-items: center; justify-content: center; }
+.mcard.back { left: 6%; transform: rotate(-7deg); } .mcard.back img { width: 86%; height: auto; }
+.mcard.front { right: 6%; transform: rotate(7deg); border-color: var(--orange); background: #fff; }
+.face.sq { width: 100%; height: 100%; border-radius: 0; box-shadow: none; background-size: 190% auto; background-position: 50% 4%; }
+
+.p-foot { font-size: 11px; color: #8a8a90; }
+
+/* 横に広い画面（タブレットの横向き・大きめの画面）：3 つを横に並べ、絵を上に */
+@media (min-width: 760px) and (min-aspect-ratio: 1/1) {
+  .p-games { grid-template-columns: repeat(3, 1fr); }
+  .p-card { flex-direction: column; align-items: stretch; text-align: center; padding: 18px; gap: 16px; }
+  .p-pic { width: 100%; max-width: min(260px, 25vh); margin: 0 auto; }
+  .p-logo { width: auto; height: min(13vh, 120px); }
+  .p-text { align-items: center; } .p-text small { align-self: center; }
+}
+@media (max-height: 560px) { .p-logo { width: 120px; } .p-head p { display: none; } }
+@media (prefers-reduced-motion: reduce) { .p-card { transition: none; } }
