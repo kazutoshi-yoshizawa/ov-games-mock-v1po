@@ -1038,3 +1038,6 @@ body.reduce #scr-title::before { animation: none; }
 /* 合言葉の小窓（2026-12-28） */
 #pass-msg.pass-bad { color: #FF8A7A; font-weight: 800; }
 #pass-input { text-align: center; letter-spacing: .2em; }
+
+/* 写真の作者名（遊び方の下）（2026-12-28） */
+.photo-credit { margin: 14px 4px 0; font-size: 11px; line-height: 1.5; color: #8E8E96; text-align: center; }

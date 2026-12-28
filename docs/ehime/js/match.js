@@ -131,7 +131,7 @@
       return;
     }
     a.up = b.up = false; a.gone = b.gone = true;
-    var crew = a.id === m.lineup.crew, ev = L.scorePair(s, { id: a.id, crew: crew, flips: a.flips + b.flips, nice: q.nice, buzzer: last, help: q.help });
+    var crew = a.id === m.lineup.crew && !m.lineup.noCheer, ev = L.scorePair(s, { id: a.id, crew: crew, flips: a.flips + b.flips, nice: q.nice, buzzer: last, help: q.help });
     ev.t = "match"; ev.a = q.a; ev.b = q.b; ev.crew = crew; ev.hc = a.id === L.HC_ID; emit(m, ev);
     var rest = API.left(m);
     if (!go) return;                                           // 時間切れのあとは、場が空になってもコートクリアにしない。HC の作戦も無い

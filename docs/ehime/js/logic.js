@@ -59,7 +59,7 @@
   /** 選手・SEIRENES の id の一覧（配り直しで選ぶ元になる） */
   L.pool = function (members) {
     var g = L.gameMembers(members);
-    // えひめ版：前半は名所（players）、後半は食べ物（foods）。かんきつ（crew）は前半も後半も 1 組
+    // えひめ版：前半は名所（players）、後半は食べ物（foods）。かんきつ（crew）は 2026-12-28 になくした（みかんは食べ物の 1 枚）
     function of(cat) { return ids(g.filter(function (m) { return m.type === "player" && m.cat === cat; })); }
     return { players: of("spot"), foods: of("food"), crew: ids(g.filter(L.isCrew)) };
   };
@@ -71,6 +71,8 @@
   function any() { return true; }
   /** 試合の最初に出る人：出た回数の少ない人を優先。{ players: [id], crew: id, hc: id } */
   L.pickLineup = function (pool, counts, court, rng) {
+    // かんきつ（crew）をなくした版（2026-12-28）：その枠には、ふつうのカードをもう 1 組入れる。得点アップは付かない（noCheer）
+    if (!pool.crew.length) { var p = order(pool.players, counts, rng, any); return { players: p.slice(0, court.players), crew: p[court.players], hc: L.HC_ID, noCheer: true }; }
     return { players: order(pool.players, counts, rng, any).slice(0, court.players), crew: order(pool.crew, counts, rng, any)[0], hc: L.HC_ID };
   };
   /** 配り直しと、後半の最初の場：まだこの試合に出ていない選手から（足りなければ出た人からも）。SEIRENES は別の 1 人。used：{ id: この試合で出た場の数 } */
@@ -78,6 +80,7 @@
     var list = half === 2 && pool.foods && pool.foods.length ? pool.foods : pool.players;   // 後半は食べ物から
     function fresh(id) { return !used[id]; }
     var sum = {}; list.concat(pool.crew).forEach(function (id) { sum[id] = (counts[id] || 0) + (used[id] || 0); });
+    if (!pool.crew.length) { var p = order(list, sum, rng, fresh); return { players: p.slice(0, court.players), crew: p[court.players], hc: cur.hc, noCheer: true }; }
     return { players: order(list, sum, rng, fresh).slice(0, court.players),
       crew: order(pool.crew.filter(function (id) { return id !== cur.crew; }), sum, rng, fresh)[0], hc: cur.hc };
   };

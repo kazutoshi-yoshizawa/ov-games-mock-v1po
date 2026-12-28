@@ -401,7 +401,7 @@
       var o = outs.filter(function (id) { return ins.indexOf(id) < 0; }), n = ins.filter(function (id) { return outs.indexOf(id) < 0; });
       n.forEach(function (id, i) { if (o[i]) rows.push({ out: byId[o[i]], in: byId[id], crew: crew }); });
     }
-    pairs(sb.out.players, sb.in.players, false); pairs([sb.out.crew], [sb.in.crew], true);
+    pairs(sb.out.players, sb.in.players, false); pairs([sb.out.crew], [sb.in.crew], L.isCrew(byId[sb.in.crew]));
     body.innerHTML = "<div class='subs-title'>後半は えひめのグルメ！</div>";
     // えひめ版：入るカードだけを 2 列に並べる（名所 → 食べ物は入れ替えではなく総替えなので、OUT は見せない）
     var grid = document.createElement("div"); grid.className = "subs-grid"; body.appendChild(grid);
