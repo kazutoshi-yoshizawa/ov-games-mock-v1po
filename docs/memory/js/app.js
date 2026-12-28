@@ -381,7 +381,7 @@
       body.appendChild(row);
     });
     if (!rows.length) body.insertAdjacentHTML("beforeend", "<div class='small-note'>後半も同じ顔ぶれです</div>");
-    body.insertAdjacentHTML("beforeend", "<button class='btn btn-main btn-xl wide' data-act='half-next'>後半スタート</button>");
+    body.insertAdjacentHTML("beforeend", "<button class='btn btn-main btn-xl wide half-start' data-act='half-next'>後半スタート</button>");
     body.scrollTop = 0;
     Sound.play("whistle");
   }
